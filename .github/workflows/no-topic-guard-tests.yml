@@ -1,0 +1,23 @@
+name: News Bot Empty Topic Guard Tests
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  empty-topic-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run empty-topic guard tests
+        run: python -m unittest discover -s tests -p "test_empty_topic_guard.py" -v
