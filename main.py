@@ -2,6 +2,7 @@
 import random, hashlib, json, os
 import config
 from datetime import datetime
+from html_safety import escape_html, safe_http_url
 
 SEEN_FILE="seen_guidelines.json"
 
@@ -10,7 +11,8 @@ def load_seen():
         try:
             with open(SEEN_FILE,"r",encoding="utf-8") as f:
                 return json.load(f)
-        except: pass
+        except (OSError, json.JSONDecodeError):
+            pass
     return {"titles":[],"hashes":[],"dates":[],"backup_protected":True}
 
 def save_seen(seen):
@@ -26,30 +28,45 @@ def get_airport():
         with open("airports.json","r",encoding="utf-8") as f:
             data = json.load(f)
             return random.choice(data) if data else {"code":"FCO","city":"Rome"}
-    except:
+    except (OSError, json.JSONDecodeError, TypeError, IndexError):
         return {"code":"FCO","city":"Rome"}
 
 def build_ui(topic):
     ap=get_airport()
-    code=ap.get('code','FCO')
-    city=ap.get('city','Rome')
-    links="".join([f'<a href="{i["url"]}" target="_blank" style="display:inline-block;background:#1e293b;color:#38bdf8;padding:8px 14px;margin:4px;border-radius:20px;text-decoration:none;border:1px solid #334155;">{i["name"]}</a>' for i in config.AFFILIATE_SERVICES])
+    code=escape_html(ap.get("code","FCO"))
+    city=escape_html(ap.get("city","Rome"))
+    marker=escape_html(config.MARKER)
+    title=escape_html(topic.get("title",""))
+    summary=escape_html(topic.get("summary",""))
+    content=escape_html(topic.get("content",""))
+
+    links=[]
+    for service in config.AFFILIATE_SERVICES:
+        href=safe_http_url(service.get("url"))
+        if href:
+            links.append(
+                f'<a href="{escape_html(href)}" target="_blank" rel="noopener noreferrer" '
+                'style="display:inline-block;background:#1e293b;color:#38bdf8;padding:8px 14px;'
+                'margin:4px;border-radius:20px;text-decoration:none;border:1px solid #334155;">'
+                f'{escape_html(service.get("name","Service"))}</a>'
+            )
+    link_markup="".join(links)
     table=f"""
     <div style="background:#0f172a;border:1px solid #334155;border-radius:16px;padding:20px;margin:20px 0;">
-    <h3 style="color:#38bdf8;margin:0;">💎 Real Value {city} {code} - Marker {config.MARKER}</h3>
-    <p style="color:#cbd5e1;font-size:13px;">Airalo ZZoQC7Mz $4.5 Save $15 | Aviasales Fb8U9yav Save $120 | Amazon 4shg6Hn Essential | Tested Sanluri</p>
+    <h3 style="color:#38bdf8;margin:0;">💎 Real Value {city} {code} - Marker {marker}</h3>
+    <p style="color:#cbd5e1;font-size:13px;">Travel tools and services</p>
     </div>
     """
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{topic['title']} - Marker {config.MARKER}</title></head>
+<title>{title} - Marker {marker}</title></head>
 <body style="background:#0b0f19;color:#fff;font-family:system-ui;max-width:840px;margin:auto;padding:20px;">
-<h1>{topic['title']}</h1>
-<p>{topic.get('summary','')}</p>
-<p>{topic.get('content','')}</p>
+<h1>{title}</h1>
+<p>{summary}</p>
+<p>{content}</p>
 {table}
-<div>{links}</div>
-<p style="font-size:11px;color:#94a3b8;margin-top:20px;">{datetime.now().year} TRTT • Marker {config.MARKER} • FCO BGY LIN CAG • Backup Safe • ZZoQC7Mz + Fb8U9yav + 4shg6Hn</p>
+<div>{link_markup}</div>
+<p style="font-size:11px;color:#94a3b8;margin-top:20px;">{datetime.now().year} TRTT • Marker {marker} • {code} • Backup Safe</p>
 </body></html>"""
 
 if __name__=="__main__":
@@ -69,4 +86,4 @@ if __name__=="__main__":
     for fn in ["latest_travel_news.html","index.html"]:
         with open(fn,"w",encoding="utf-8") as f:
             f.write(html)
-    print(f"Built ULTIMATE BEST - Marker {config.MARKER} + ZZoQC7Mz + Fb8U9yav + 4shg6Hn - Backup Safe")
+    print(f"Built ULTIMATE BEST - Marker {config.MARKER} - Backup Safe")
