@@ -55,8 +55,12 @@ def build_ui(topic):
 if __name__=="__main__":
     seen=load_seen()
     # Cross Filter - No PART-
+    if not config.TOPICS:
+        raise SystemExit("No news topics configured in config.TOPICS.")
     valid_topics = [t for t in config.TOPICS if not t["title"].startswith("PART-")]
-    cand=random.choice(valid_topics if valid_topics else config.TOPICS)
+    if not valid_topics:
+        raise SystemExit("No eligible news topics remain after filtering PART- entries.")
+    cand=random.choice(valid_topics)
     seen["titles"].append(cand["title"])
     seen["hashes"].append(hashlib.md5((cand.get("content","")+cand.get("summary","")).encode()).hexdigest())
     seen["dates"].append(datetime.now().isoformat())
