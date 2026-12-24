@@ -8,7 +8,7 @@ spider_web:
   control_plane: "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
   fleet_registry_pr: 603
   discovery_status: "REPOSITORY_SEARCH_VERIFIED"
-  node_manifest_status: "PROPOSED_IN_THIS_PULL_REQUEST"
+  node_manifest_status: "MERGED_IN_DEFAULT_BRANCH"
   technical_edge_status: "NOT_RUNTIME_TESTED"
 repository_purpose: "TRTT Voyage news-bot backup repository preserving its own project history and navigation."
 operating_contract:
@@ -20,5 +20,15 @@ operating_contract:
   preserve_repository_ownership_and_release_process: true
 validation:
   metadata_source: "repository README reviewed for this change"
-  workflow_status: "PENDING"
-  integration_status: "NOT_YET_MERGED_OR_RUNTIME_TESTED"
+  workflow_status: "NOT_RUN"
+  integration_status: "REGISTRY_MEMBERSHIP_MERGED; TECHNICAL_RUNTIME_NOT_TESTED"
+
+evidence:
+  registration_pr: 6
+  registration_pr_url: "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950/pull/6"
+  registration_head_sha: "3a1402adab697882c6fb464a21cb0db274f0a2ab"
+  registration_merge_commit_sha: "55995067a26f80cd0ed2e952083c54551e88d973"
+  registration_merged_at: "2026-12-23T12:42:17Z"
+  github_merged_metadata_readback: "PASS"
+  exact_head_workflow_runs: "NONE_RETURNED; WORKFLOW_STATUS_NOT_RUN"
+  technical_api_or_runtime_link: "NOT_TESTED"
