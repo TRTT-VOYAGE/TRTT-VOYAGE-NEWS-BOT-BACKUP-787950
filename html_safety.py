@@ -15,7 +15,7 @@ def safe_http_url(value):
         return None
 
     candidate = value.strip()
-    if not candidate:
+    if not candidate or any(ord(char) < 0x20 or ord(char) == 0x7F for char in candidate):
         return None
 
     try:
