@@ -25,7 +25,7 @@ class HtmlSafetyTests(unittest.TestCase):
                 self.assertIsNone(safe_http_url(value))
 
     def test_rejects_control_characters_in_urls(self):
-        for value in ("https://example.com/a\\nb", "https://example.com/a\\tb", "https://example.com/a\\rb"):
+        for value in ("https://example.com/a\nb", "https://example.com/a\tb", "https://example.com/a\rb"):
             with self.subTest(value=value):
                 self.assertIsNone(safe_http_url(value))
 
